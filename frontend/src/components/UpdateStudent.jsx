@@ -17,7 +17,7 @@ const UPDATE_STUDENT = gql`
   }
 `;
 
-export default function UpdateStudent({ student }) {
+export default function UpdateStudent({ student, onClose }) {
   const [formData, setFormData] = useState({
     firstName: student.firstName,
     lastName: student.lastName,
@@ -26,15 +26,14 @@ export default function UpdateStudent({ student }) {
     dateOfBirth: student.dateOfBirth || ""
   });
 
-  const [updateStudent, { loading }] = useMutation(UPDATE_STUDENT, {
-    refetchQueries: [
-      {
-        query: GET_STUDENTS,
-        variables: { page: 1, pageSize: 10 }
-      }
-    ],
-    awaitRefetchQueries: true
-  });
+  // Refresh all active student-list queries after updating
+  const [updateStudent, { loading }] = useMutation(
+    UPDATE_STUDENT,
+    {
+      refetchQueries: [GET_STUDENTS],
+      awaitRefetchQueries: true
+    }
+  );
 
   function handleChange(event) {
     setFormData({
@@ -59,6 +58,10 @@ export default function UpdateStudent({ student }) {
       });
 
       alert("Student updated successfully!");
+
+      if (onClose) {
+        onClose();
+      }
     } catch (error) {
       alert("Update failed: " + error.message);
     }
@@ -68,21 +71,40 @@ export default function UpdateStudent({ student }) {
     <form onSubmit={handleSubmit}>
       <h3>Update Student</h3>
 
-      <input name="firstName" value={formData.firstName}
-        onChange={handleChange} required />
+      <input
+        name="firstName"
+        value={formData.firstName}
+        onChange={handleChange}
+        required
+      />
 
-      <input name="lastName" value={formData.lastName}
-        onChange={handleChange} required />
+      <input
+        name="lastName"
+        value={formData.lastName}
+        onChange={handleChange}
+        required
+      />
 
-      <input name="email" type="email" value={formData.email}
-        onChange={handleChange} required />
+      <input
+        name="email"
+        type="email"
+        value={formData.email}
+        onChange={handleChange}
+        required
+      />
 
-      <input name="phone" value={formData.phone}
-        onChange={handleChange} />
+      <input
+        name="phone"
+        value={formData.phone}
+        onChange={handleChange}
+      />
 
-      <input name="dateOfBirth" type="date"
+      <input
+        name="dateOfBirth"
+        type="date"
         value={formData.dateOfBirth}
-        onChange={handleChange} />
+        onChange={handleChange}
+      />
 
       <button type="submit" disabled={loading}>
         {loading ? "Updating..." : "Save Changes"}

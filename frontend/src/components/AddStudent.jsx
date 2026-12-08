@@ -27,21 +27,15 @@ export default function AddStudent() {
     dateOfBirth: ""
   });
 
-  const [createStudent, { loading, error }] =
-    useMutation(CREATE_STUDENT, {
-      refetchQueries: [
-        {
-          query: GET_STUDENTS,
-          variables: {
-            page: 1,
-            pageSize: 5
-          }
-        }
-      ],
+  // Refresh all active student-list queries after adding
+  const [createStudent, { loading, error }] = useMutation(
+    CREATE_STUDENT,
+    {
+      refetchQueries: [GET_STUDENTS],
       awaitRefetchQueries: true
-    });
+    }
+  );
 
-  // Handle input changes
   function handleChange(event) {
     const { name, value } = event.target;
 
@@ -50,32 +44,27 @@ export default function AddStudent() {
       [name]: value
     });
 
-    // Clear the error for the field being corrected
     setErrors({
       ...errors,
       [name]: ""
     });
   }
 
-  // Validate all form fields
   function validateForm() {
     const newErrors = {};
 
-    // First name
     if (!formData.firstName.trim()) {
       newErrors.firstName = "First name is required";
     } else if (!/^[A-Za-z ]+$/.test(formData.firstName.trim())) {
       newErrors.firstName = "Only letters are allowed";
     }
 
-    // Last name
     if (!formData.lastName.trim()) {
       newErrors.lastName = "Last name is required";
     } else if (!/^[A-Za-z ]+$/.test(formData.lastName.trim())) {
       newErrors.lastName = "Only letters are allowed";
     }
 
-    // Email
     if (!formData.email.trim()) {
       newErrors.email = "Email is required";
     } else if (
@@ -84,14 +73,12 @@ export default function AddStudent() {
       newErrors.email = "Enter a valid email address";
     }
 
-    // Phone
     if (!formData.phone.trim()) {
       newErrors.phone = "Mobile number is required";
     } else if (!/^[6-9][0-9]{9}$/.test(formData.phone.trim())) {
       newErrors.phone = "Enter a valid 10-digit mobile number";
     }
 
-    // Date of birth
     if (!formData.dateOfBirth) {
       newErrors.dateOfBirth = "Date of birth is required";
     } else {
@@ -111,9 +98,8 @@ export default function AddStudent() {
     return Object.keys(newErrors).length === 0;
   }
 
-  // Submit form
-  async function handleSubmit(e) {
-    e.preventDefault();
+  async function handleSubmit(event) {
+    event.preventDefault();
 
     if (!validateForm()) {
       return;
@@ -143,7 +129,6 @@ export default function AddStudent() {
       });
 
       setErrors({});
-
     } catch (err) {
       alert("Failed to add student: " + err.message);
     }
@@ -154,7 +139,6 @@ export default function AddStudent() {
       <h2>Add Student</h2>
 
       <form onSubmit={handleSubmit} noValidate>
-
         <input
           name="firstName"
           placeholder="First Name"
@@ -211,10 +195,11 @@ export default function AddStudent() {
         <button type="submit" disabled={loading}>
           {loading ? "Adding..." : "Add Student"}
         </button>
-
       </form>
 
-      {error && <p className="error-message">{error.message}</p>}
+      {error && (
+        <p className="error-message">{error.message}</p>
+      )}
     </div>
   );
 }
