@@ -1,0 +1,20 @@
+
+:root {
+  font-family: Arial, sans-serif;
+  color: #333333;
+  background-color: #f4f6fb;
+  color-scheme: light;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #f4f6fb;
+  color: #333333;
+}

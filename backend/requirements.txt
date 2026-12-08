@@ -1,0 +1,6 @@
+fastapi
+strawberry-graphql[fastapi]
+sqlalchemy
+psycopg[binary]
+python-dotenv
+uvicorn
