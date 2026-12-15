@@ -11,10 +11,11 @@ app = FastAPI(title="Student Management System")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "https://student-management-je4j.vercel.app"
-    ],
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "https://student-management-je4j.vercel.app",
+    "https://ambitious-stone-015956b10.3.azurestaticapps.net"
+],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
